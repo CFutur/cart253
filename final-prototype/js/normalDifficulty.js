@@ -3,31 +3,27 @@
  * Hangman game
  * Clara Fioramore
  * 
- * HOW EMBARRASSING! I HAVE NO DESCRIPTION OF MY PROJECT!
- * PLEASE REMOVE A GRADE FROM MY WORK IF IT'S GRADED!
+ * My project is a simple hangman game. i wanted to bring nostalgia and a game we all used to play when bored in class.the only controls are the letters of your keyboard for trying to guess the word. 
  * 
- * help from hangman by tt2273 on P5JS
- * https://editor.p5js.org/tt2273/sketches/CHaaGPg8u
  */
 
 "use strict";
+//this is an array of false to solve the problem of my hangman appearing at all once. so we use false to true for every limb instead. 
 let stupidArray = [false, false, false, false, false, false]
-// (this is the correct line of code)
+// this is a string of letters and when the user presses a key, this letter appears in the blank space. 
 let stringOfLettersFill = "abcdefghijklmnopqrstuvwxyz";
-// let stringOfLetters = "__________________________";
+// this is  a blank string
 let stringOfLetters = "                          ";
-
+// this theWord is the 5 underscore that gets replaced by the correct letters in the word. 
 let theWord = "_____";
-// let theWord = "     ";
-let word;
-// A global variable to store our fortune in
-let threeLetterWord;
-const fiveRandomWords = ["piano", "store", "water", "ideas", "mario"]
-// const fiveRandomWords = ["piano", "store", "water", "ideas", "mario", "boo", "headphones"]
+// this is the word chosen between all 5 chosen in set up. 
 let randomWord;
+//the limbs start at 0 and goes up to 6
 let limb = 0;
+//this is to draw the poles of our hangman
 let poles = [
     {
+        //bottom line of our pole
         x1: 50,
         y1: 580,
         x2: 300,
@@ -36,6 +32,7 @@ let poles = [
         colour: "#000000",
     },
     {
+        //vertical line in the middle
         x1: 150,
         y1: 580,
         x2: 150,
@@ -44,6 +41,7 @@ let poles = [
         colour: "#000000",
     },
     {
+        //top line attaching vertical line with the small vertical line further right
         x1: 150,
         y1: 225,
         x2: 300,
@@ -52,6 +50,7 @@ let poles = [
         colour: "#000000",
     },
     {
+        // smaller line further right that attaches our hangman
         x1: 300,
         y1: 200,
         x2: 300,
@@ -117,15 +116,11 @@ let bonhomme = [
     }
 ];
 
-
-
-async function preload() {
-
-}
 /**
- * OH LOOK I DIDN'T DESCRIBE SETUP!!
+ * this set up contains my canvas size and background. 
+ * it stores my tandom words and chooses ones. 
 */
-async function setup() {
+function setup() {
     createCanvas(900, 600);
     background("#acced4")
 
@@ -139,16 +134,11 @@ async function setup() {
 
     console.log(randomWord)
 
-    push();
-    textSize(25);
-
-    pop();
-
 }
 
 
 /**
- * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
+ * this draw has my game title and also draw the lines of my poles, it also shows the blank string of letters and also draws my hangman guy one by one limb with a for loop. 
 */
 function draw() {
     // clear();
@@ -165,28 +155,32 @@ function draw() {
     textFont('Courier New')
     text('Hangman game', 500, 100)
     pop();
+
+
     push();
     textSize(25)
     text(theWord, 400, 450, 100, 100)
     pop();
+
+
     for (let lines of poles) {
         drawHangmanPole(lines);
     }
+
     push();
     textSize(35)
     fill("#21386b")
     textFont('Berlin Sans Fb')
     text(stringOfLetters, 400, 550)
     pop();
-
-
+    // 
     for (let y = 0; y < 6; y++) {
         if (stupidArray[y] == true) {
             drawHangman(bonhomme[y]);
         }
     }
-    if (limb == 6) { text("Game Over"); }
 }
+//
 function drawHangmanPole(lines) {
     push();
     stroke(lines.colour);
@@ -252,7 +246,7 @@ function keyPressed() {
         console.log("for");
         if (key == randomWord[x]) {
             console.log("true");
-            zozo = true
+            falseGuess = true
         }
 
     }
