@@ -7,6 +7,7 @@
  */
 
 "use strict";
+let bg;
 let randomWord;
 let theWord;
 let allLimbs = 6;
@@ -97,11 +98,18 @@ let bonhomme = [
         colour: "#000000",
     }
 ];
+function preload() {
+    // bg = loadImage('/assets/paperBackground.jpg');
+    // bg = loadImage('final-prototype/assets/paperBackground.jpg');
+    // bg = loadImage(c:\Users\clara\OneDrive\Documents\GitHub\cart253\final-prototype\assets\paperBackground.jpg);
+
+}
 
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
-function setup() {
+async function setup() {
+    bg = await loadImage('./final-prototype/assets/paperBackground.jpg');
     createCanvas(900, 600);
     textFont('Berlin Sans Fb')
     newEasyGame();
@@ -114,7 +122,8 @@ function setup() {
  * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
 */
 function draw() {
-    background("#d4eff5")
+    // background("#d4eff5")
+    background(bg);
     push();
     textSize(50)
     textStyle(BOLD)
