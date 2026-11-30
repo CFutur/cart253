@@ -136,24 +136,13 @@ function draw() {
 
     drawHangman();
 
-    // push();
+    push();
     textSize(50)
     text(theWord.join(' '), 400, 480)
     textSize(30)
     text(`${pressedLetters.join(', ')}`, 350, 550);
-    // pop();
+    pop();
 
-    // for (let y = 0; y < 6; y++) {
-    //     if (stupidArray[y] == true) {
-    //         drawHangman(bonhomme[y]);
-    //     }
-    // }
-
-    // for (let y = 0; y < 6; y++) {
-    //     if (correctGuess[y] = false; == true) {
-    //         drawHangman(bonhomme[y]);
-    //     }
-    // }
 
     if (noLimbs == 0 || theWord.indexOf('_') == -1) {
         endGame();
@@ -161,6 +150,21 @@ function draw() {
 
 }
 function newEasyGame() {
+    // let words = ["piano", "store", "water", "ideas", "mario", "boo", "headphones", "sandstone"]
+    let words = ['balloon', 'banana', 'bear', 'boat', 'boots', 'brother', 'butter', 'carrot', 'cheese', 'coat', 'cookie', 'door', 'grass', 'horse', 'house', 'kite', 'easy', 'kitten', 'lion', 'moon', 'mouse', 'orange', 'potato', 'present', ' rabbit', 'rain', 'robot', 'sand', 'sheep', ' shirt', 'shoes', 'sister', 'snake', 'soap', ' star', 'story', 'sweets', 'teacher', 'tiger', ' train', 'tree', 'water']
+
+    // choose a word on random and splice it up already
+    randomWord = random(words).split('');
+    //the word chosen is getting taken and depending on its length, theres _ getting drawn where the letters will appear
+    theWord = Array(randomWord.length).fill('_');
+    console.log(theWord)
+
+
+    noLimbs = allLimbs;
+
+    pressedLetters = [];
+}
+function newMediumGame() {
     // let words = ["piano", "store", "water", "ideas", "mario", "boo", "headphones", "sandstone"]
     let words = ['balloon', 'banana', 'bear', 'boat', 'boots', 'brother', 'butter', 'carrot', 'cheese', 'coat', 'cookie', 'door', 'grass', 'horse', 'house', 'kite', 'easy', 'kitten', 'lion', 'moon', 'mouse', 'orange', 'potato', 'present', ' rabbit', 'rain', 'robot', 'sand', 'sheep', ' shirt', 'shoes', 'sister', 'snake', 'soap', ' star', 'story', 'sweets', 'teacher', 'tiger', ' train', 'tree', 'water']
 
@@ -217,9 +221,13 @@ function keyPressed(event) {
 
 function endGame() {
     if (theWord.indexOf('_') === -1) {
+        fill("#b988e0")
+        textSize(50)
         text("Yay! You won :)", 400, 300)
     }
     else {
+        textSize(30)
+        fill("#922533")
         text("You lost... better luck next time! \nThe word was " + randomWord.join(''), 400, 300)
 
     }
