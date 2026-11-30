@@ -1,3 +1,4 @@
+
 /**
  * Hangman game
  * Clara Fioramore
@@ -10,20 +11,19 @@
  */
 
 "use strict";
-function myFunc() {
-    window.location = "index.html";
-}
 let stupidArray = [false, false, false, false, false, false]
 // (this is the correct line of code)
 let stringOfLettersFill = "abcdefghijklmnopqrstuvwxyz";
 // let stringOfLetters = "__________________________";
 let stringOfLetters = "                          ";
 
-let theWord = "     ";
+let theWord = "_____";
+// let theWord = "     ";
 let word;
 // A global variable to store our fortune in
 let threeLetterWord;
-const fiveRandomWords = ["piano", "store", "water", "ideas", "mario", "boo", "headphones"]
+const fiveRandomWords = ["piano", "store", "water", "ideas", "mario"]
+// const fiveRandomWords = ["piano", "store", "water", "ideas", "mario", "boo", "headphones"]
 let randomWord;
 let limb = 0;
 let poles = [
@@ -117,40 +117,32 @@ let bonhomme = [
     }
 ];
 
+
+
+async function preload() {
+
+}
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
-    function setup() {
+async function setup() {
     createCanvas(900, 600);
     background("#acced4")
-    newGame();
 
-   
 
-    // let fiveRandomWords = ["piano", "store", "water", "ideas", "mario"]
 
-    // choose a word on random and splice it up already
-    randomWord = random(fiveRandomWords).split('');
+    let fiveRandomWords = ["piano", "store", "water", "ideas", "mario"]
 
-    theWord = Array(randomWord.length).fill('_');
+
+    randomWord = random(fiveRandomWords)
+    console.log(randomWord)
+
     console.log(randomWord)
 
     push();
     textSize(25);
 
     pop();
-    // // choose a random word
-    // let randomWord = fiveRandomWords[random([1, 5])];
-    // console.log(randomWord);
-    // // choose a random 3 letter word
-    // threeLetterWord = random(randomWord.three);
-
-    // let btn = createButton('Refresh page to draw!'); //create the button and the text on it
-    // btn.position(500, 450); //position the button under the canvas
-    // //when clicking on the button with mouse, reload the entire window to create new abstract art
-    // btn.mousePressed(() => {
-    //     window.location.reload();
-    // });
 
 }
 
@@ -173,17 +165,6 @@ function draw() {
     textFont('Courier New')
     text('Hangman game', 500, 100)
     pop();
-    // for (let outlines of bonhomme) {
-    //     drawHangman(outlines);
-    // }
-    // drawHangman(bonhomme[0])
-    // // this display is just to test if my data works, the word will not appear like that during hangman.
-    // push();
-    // textSize(18);
-    // textAlign(CENTER, CENTER);
-    // fill(255, 255, 0);
-    // text(threeLetterWord, width / 2, height / 2);
-    // pop();
     push();
     textSize(25)
     text(theWord, 400, 450, 100, 100)
@@ -191,10 +172,8 @@ function draw() {
     for (let lines of poles) {
         drawHangmanPole(lines);
     }
-    // let theLetter = keyPressed;
     push();
     textSize(35)
-    // textStyle(ITALIC);
     fill("#21386b")
     textFont('Berlin Sans Fb')
     text(stringOfLetters, 400, 550)
@@ -207,24 +186,7 @@ function draw() {
         }
     }
     if (limb == 6) { text("Game Over"); }
-    
-    
-    push();
-    textSize(20);
-    text(rightGuess.join(' '), 400, 400);
-    pop();
 }
-// function NewGame() {
-//     let fiveRandomWords = ["piano", "store", "water", "ideas", "mario"]
-
-//     // choose a word on random and splice it up already
-//     randomWord = random(fiveRandomWords).split('');
-
-//     guessedWord = Array(word.lenght).fill('_');
-
-
-
-// }
 function drawHangmanPole(lines) {
     push();
     stroke(lines.colour);
@@ -244,122 +206,63 @@ function drawHangman(bodyPart) {
     pop();
 }
 
-
-function checkForWord(letter) {
-    let guess = false;
-    for (let i = 0; i < word.length; i++){
-        if (word[i] == letter) {
-            rightGuess[i] = letter;
-            guess = true;
-        }
-    }
-    
-    
-}
 function keyPressed() {
-    // if (keyCode = 13) {
-    //     newGame();
-    // }
-
     if (keyCode < 65 || keyCode > 90) {
         console.log(keyCode)
         return
     };
-
-}
-
-// let fiveRandomWords = ["piano", "store", "water", "ideas", "mario"]
-
-// choose a word on random and splice it up already
-// randomWord = random(fiveRandomWords).split('');
-
-// theWord = Array(randomWord.length).fill('_');
-// console.log(randomWord)
-    
-    
     //these lets us split our strings to remove or add individual letters in our game
-    // let chosenLetter = stringOfLettersFill.split('');
-    // let chosenLetterPlacement = stringOfLetters.split('');
+    let chosenLetter = stringOfLettersFill.split('');
+    let chosenLetterPlacement = stringOfLetters.split('');
 
     //this one loops the 26 letter of our string
-    // for (let y = 0; y < (chosenLetter.length); y++) {
-    //     console.log("Alphabetical");
-    //     //if a key is pressed, the letter pressed in the string of letters gets replaced by a "_"
-    //     if (key == chosenLetter[y]) {
-    //         console.log("underscore");
-    //         // console.log(chosenWord);
-    //         // (this is the correct line of code)
-    //         // chosenLetter[y] = "_";
-    //         chosenLetterPlacement[y] = key;
-    //         // console.log(chosenWord);
-    //         stringOfLetters = chosenLetterPlacement.join('');
-    //     }
-    // }
+    for (let y = 0; y < (chosenLetter.length); y++) {
+        console.log("Alphabetical");
+        //if a key is pressed, the letter pressed in the string of letters gets replaced by a "_"
+        if (key == chosenLetter[y]) {
+            console.log("underscore");
+            // console.log(chosenWord);
+            // (this is the correct line of code)
+            // chosenLetter[y] = "_";
+            chosenLetterPlacement[y] = key;
+            // console.log(chosenWord);
+            stringOfLetters = chosenLetterPlacement.join('');
+        }
+    }
 
-    // stringOfLettersFill
-    // let underscore = theWord.split('');
+    let underscore = theWord.split('');
     // this for loop lets my code write on the underscore the letter if it was guessed correctly
-    // for (let z = 0; z < (theWord.length); z++) {
-    //     if (key == randomWord[z]) {
-    //         // console.log(underscore);
-    //         theWord[z] = key;
-    //         // console.log(underscore);
-    //         randomWord = theWord.join('');
-    //         console.log("writtenWord");
-    //     }
+    for (let z = 0; z < (underscore.length); z++) {
+        if (key == randomWord[z]) {
+            // console.log(underscore);
+            underscore[z] = key;
+            // console.log(underscore);
+            theWord = underscore.join('');
+            console.log("writtenWord");
+        }
 
+    }
 
-    // }
+    let falseGuess = false;
 
-
-    // let fiveRandomWords = ["piano", "store", "water", "ideas", "mario"]
-
-    // choose a word on random and splice it up already
-    // randomWord = random(fiveRandomWords).split('');
-
-    // theWord = Array(randomWord.length).fill('_');
-    // console.log(randomWord)
-
-    //hangman drawing
-
-
-    // let zozo = false;
-
+    console.log(randomWord);
     // console.log(randomWord);
 
-    // for (let x = 0; x < (randomWord.length); x++) {
-    //     console.log("for");
-    //     if (key == randomWord[x]) {
-    //         console.log("true");
-    //         zozo = true
-    //     }
+    for (let x = 0; x < (randomWord.length); x++) {
+        console.log("for");
+        if (key == randomWord[x]) {
+            console.log("true");
+            zozo = true
+        }
 
-        // else {
-        //     console.log("drawHangMan");
-        //     // drawHangman(bonhomme[limb])
-        //     // limb++;
-
-    //     // }
-
-    // }
+    }
 
 
-    // if (!zozo) {
-    //     console.log("ooga booga");
-    //     drawHangman(bonhomme[limb])
-    //     stupidArray[limb] = true;
-    //     limb++;
-    // }
+    if (!falseGuess) {
+        console.log("ooga booga");
+        drawHangman(bonhomme[limb])
+        stupidArray[limb] = true;
+        limb++;
+    }
+}
 
-
-
-    // //this "for" loop will loop the lenght of the word to find
-    // for (let i = 0; i < (randomWord.length); i++) {
-    //     console.log("wordLength");
-
-
-    //     
-    // }
-// }
-
-// stringOfLetters
