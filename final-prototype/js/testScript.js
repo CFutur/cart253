@@ -107,15 +107,15 @@ function draw() {
 
     push();
     textSize(50)
-    text(theWord.join(' '), 400, 480)
+    text(theWord.join('   '), 280, 480)
     textSize(50)
-    text(`${pressedLetters.join(',  ')}`, 350, 550);
+    text(`${pressedLetters.join(', ')}`, 250, 550);
     pop();
 
     drawHangman();
 
 
-    if (noLimbs == 0 || theWord.indexOf(' _ ') == -1) {
+    if (noLimbs == 0 || theWord.indexOf('_') == -1) {
         endGame();
     }
 
@@ -132,9 +132,6 @@ function drawInstructions() {
     text('press[1] for EASY GAME', 22, 32)
     text('press[2] for MEDIUM GAME', 22, 57)
     text('press[3] for HARD GAME', 22, 82)
-
-
-
     pop()
 }
 
@@ -145,7 +142,7 @@ function newEasyGame() {
     // choose a word on random and splice it up already
     randomWord = random(words).split('');
     //the word chosen is getting taken and depending on its length, theres _ getting drawn where the letters will appear
-    theWord = Array(randomWord.length).fill(' _ ');
+    theWord = Array(randomWord.length).fill('_');
     console.log(theWord)
 
 
@@ -155,24 +152,23 @@ function newEasyGame() {
 }
 function newMediumGame() {
     // let words = ["piano", "store", "water", "ideas", "mario", "boo", "headphones", "sandstone"]
-    let words = ['donkey', 'hardware', 'xerox', 'transistor', 'computer', 'desktop',
-        'engineering', 'hangman', 'circuit', 'imagination', 'robot', 'memory', 'power',
+    let words = ['donkey', 'hardware', 'xerox', 'transistor', 'computer', 'desktop', 'hangman', 'circuit', 'robot', 'memory', 'power',
         'submarine', 'chess', 'resistance', 'matrix', 'function', 'laser', 'mechanism',
         'bodyguard', 'titanic', 'global', 'ozone', 'bridge', 'technology', 'spider',
         'pyramid', 'sphere', 'member', 'warning', 'yourself', 'screen', 'language',
         'system', 'internet', 'parameter', 'traffic', 'network', 'filter', 'nucleus',
-        'automatic', 'microphone', 'cassette', 'operation', 'country', 'beautiful',
+        'automatic', 'cassette', 'operation', 'country', 'beautiful',
         'picture', 'teacher', 'superman', 'undertaker', 'alarm', 'process', 'keyboard',
-        'electron', 'certificate', 'grandfather', 'landmark', 'relativity', 'eraser',
+        'electron', 'grandfather', 'landmark', 'relativity', 'eraser',
         'design', 'football', 'human', 'musician', 'egyptian', 'elephant', 'queen',
         'message', 'wallpaper', 'nationality', 'answer', 'wrong', 'statement', 'forest',
-        'puzzle', 'voltage', 'current', 'mathematics', 'wisdom', 'dream', 'supermarket',
+        'puzzle', 'voltage', 'current', 'wisdom', 'dream',
         'database', 'collection', 'barrier', 'project']
 
     // choose a word on random and splice it up already
     randomWord = random(words).split('');
     //the word chosen is getting taken and depending on its length, theres _ getting drawn where the letters will appear
-    theWord = Array(randomWord.length).fill(' _ ');
+    theWord = Array(randomWord.length).fill('_');
     console.log(theWord)
 
 
@@ -182,7 +178,7 @@ function newMediumGame() {
 }
 function newHardGame() {
     // let words = ["piano", "store", "water", "ideas", "mario", "boo", "headphones", "sandstone"]
-    let words = ['abruptly', 'absurd', 'abyss', 'affix', 'askew', 'avenue', 'awkward', 'axiom', 'azure', 'bagpipes', 'bandwagon', 'banjo', 'bayou', 'beekeeper', 'bikini', 'blitz', 'blizzard', 'boggle', 'bookworm', 'boxcar', 'boxful', 'buckaroo', 'buffalo', 'buffoon', 'buxom', 'buzzard', 'buzzing', 'buzzwords', 'caliph', 'cobweb', 'cockiness', 'croquet', 'crypt', 'curacao', 'cycle', 'daiquiri', 'dirndl', 'disavow', 'dizzying', 'duplex', 'dwarves', 'embezzle', 'equip', 'espionage', 'euouae', 'exodus', 'faking', 'fishhook', 'fixable', 'fjord', 'flapjack', 'flopping', 'fluffiness', 'flyby', 'foxglove', 'frazzled', 'frizzled', 'fuchsia', 'funny', 'gabby', 'galaxy', 'galvanize', 'gazebo', 'giaour', 'gizmo', 'glowworm', 'glyph', 'gnarly', 'gnostic', 'gossip', 'grogginess', 'haiku', 'haphazard', 'hyphen', 'iatrogenic', 'icebox', 'injury', 'ivory', 'ivy', 'jackpot', 'jaundice', 'jawbreaker', 'jaywalk', 'jazziest', 'jazzy', 'jelly', 'jigsaw', 'jinx', 'jiujitsu', 'jockey', 'jogging', 'joking', 'jovial', 'joyful', 'juicy', 'jukebox', 'jumbo', 'kayak', 'kazoo', 'keyhole', 'khaki', 'kilobyte', 'kiosk', 'kitsch', 'kiwifruit', 'klutz', 'knapsack', 'larynx', 'lengths', 'lucky', 'luxury', 'lymph', 'marquis', 'matrix', 'megahertz', 'microwave', 'mnemonic', 'mystify', 'naphtha', 'nightclub', 'nowadays', 'numbskull', 'nymph', 'onyx', 'ovary', 'oxidize', 'oxygen', 'pajama', 'peekaboo', 'phlegm', 'pixel', 'pizazz', 'pneumonia', 'polka', 'pshaw', 'psyche', 'puppy', 'puzzling', 'quartz', 'queue', 'quips', 'quixotic', 'quiz', 'quizzes', 'quorum', 'razzmatazz', 'rhubarb', 'rhythm', 'rickshaw', 'schnapps', 'scratch', 'shiv', 'snazzy', 'sphinx', 'spritz', 'squawk', 'staff', 'strength', 'strengths', 'stretch', 'stronghold', 'stymied']
+    let words = ['abruptly', 'absurd', 'abyss', 'affix', 'askew', 'avenue', 'awkward', 'axiom', 'azure', 'bagpipes', 'bandwagon', 'banjo', 'bayou', 'beekeeper', 'bikini', 'blitz', 'blizzard', 'boggle', 'bookworm', 'boxcar', 'boxful', 'buckaroo', 'buffalo', 'buffoon', 'buxom', 'buzzard', 'buzzing', 'buzzwords', 'caliph', 'cobweb', 'cockiness', 'croquet', 'crypt', 'curacao', 'cycle', 'daiquiri', 'dirndl', 'disavow', 'dizzying', 'duplex', 'dwarves', 'embezzle', 'equip', 'espionage', 'euouae', 'exodus', 'faking', 'fishhook', 'fixable', 'fjord', 'flapjack', 'flopping', 'fluffiness', 'flyby', 'foxglove', 'frazzled', 'frizzled', 'fuchsia', 'funny', 'gabby', 'galaxy', 'galvanize', 'gazebo', 'giaour', 'gizmo', 'glowworm', 'glyph', 'gnarly', 'gnostic', 'gossip', 'grogginess', 'haiku', 'haphazard', 'hyphen', 'iatrogenic', 'icebox', 'injury', 'ivory', 'ivy', 'jackpot', 'jaundice', 'jaywalk', 'jazziest', 'jazzy', 'jelly', 'jigsaw', 'jinx', 'jiujitsu', 'jockey', 'jogging', 'joking', 'jovial', 'joyful', 'juicy', 'jukebox', 'jumbo', 'kayak', 'kazoo', 'keyhole', 'khaki', 'kilobyte', 'kiosk', 'kitsch', 'kiwifruit', 'klutz', 'knapsack', 'larynx', 'lengths', 'lucky', 'luxury', 'lymph', 'marquis', 'matrix', 'megahertz', 'microwave', 'mnemonic', 'mystify', 'naphtha', 'nightclub', 'nowadays', 'numbskull', 'nymph', 'onyx', 'ovary', 'oxidize', 'oxygen', 'pajama', 'peekaboo', 'phlegm', 'pixel', 'pizazz', 'pneumonia', 'polka', 'pshaw', 'psyche', 'puppy', 'puzzling', 'quartz', 'queue', 'quips', 'quixotic', 'quiz', 'quizzes', 'quorum', 'rhubarb', 'rhythm', 'rickshaw', 'schnapps', 'scratch', 'shiv', 'snazzy', 'sphinx', 'spritz', 'squawk', 'staff', 'strength', 'strengths', 'stretch', 'stronghold', 'stymied']
 
     // choose a word on random and splice it up already
     randomWord = random(words).split('');
@@ -236,7 +232,7 @@ function keyPressed(event) {
 
 
 function endGame() {
-    if (theWord.indexOf(' _ ') === -1) {
+    if (theWord.indexOf('_') === -1) {
         push();
         fill("#981aff")
         textSize(50)
@@ -279,7 +275,7 @@ function drawHangman() {
         push();
         stroke("#000000")
         strokeWeight(9)
-        line(250, 350, 180, 320)
+        line(250, 350, 180, 390)
         pop();
     }
     // //left leg
@@ -295,7 +291,7 @@ function drawHangman() {
         push();
         stroke("#000000")
         strokeWeight(9)
-        line(250, 450, 320, 480)
+        line(250, 450, 260, 500)
         pop();
     }
 }
