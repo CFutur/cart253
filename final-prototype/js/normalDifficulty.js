@@ -242,14 +242,14 @@ function keyPressed() {
     console.log(randomWord);
     // console.log(randomWord);
 
-    for (let x = 0; x < (randomWord.length); x++) {
-        console.log("for");
-        if (key == randomWord[x]) {
-            console.log("true");
-            falseGuess = true
-        }
+    // for (let x = 0; x < (randomWord.length); x++) {
+    //     console.log("for");
+    //     if (key == randomWord[x]) {
+    //         console.log("true");
+    //         falseGuess = true
+    //     }
 
-    }
+    // }
 
 
     if (!falseGuess) {
