@@ -136,7 +136,6 @@ function drawInstructions() {
 }
 
 function newEasyGame() {
-    // let words = ["piano", "store", "water", "ideas", "mario", "boo", "headphones", "sandstone"]
     let words = ['balloon', 'banana', 'bear', 'boat', 'boots', 'brother', 'butter', 'carrot', 'cheese', 'coat', 'cookie', 'door', 'grass', 'horse', 'house', 'kite', 'easy', 'kitten', 'lion', 'moon', 'mouse', 'orange', 'potato', 'present', 'rabbit', 'rain', 'robot', 'sand', 'sheep', ' shirt', 'shoes', 'sister', 'snake', 'soap', 'star', 'story', 'sweets', 'teacher', 'tiger', 'train', 'tree', 'water']
 
     // choose a word on random and splice it up already
@@ -151,7 +150,6 @@ function newEasyGame() {
     pressedLetters = [];
 }
 function newMediumGame() {
-    // let words = ["piano", "store", "water", "ideas", "mario", "boo", "headphones", "sandstone"]
     let words = ['donkey', 'hardware', 'xerox', 'transistor', 'computer', 'desktop', 'hangman', 'circuit', 'robot', 'memory', 'power',
         'submarine', 'chess', 'resistance', 'matrix', 'function', 'laser', 'mechanism',
         'bodyguard', 'titanic', 'global', 'ozone', 'bridge', 'technology', 'spider',
@@ -218,12 +216,17 @@ function checkGuessedWord(letter) {
 function keyPressed(event) {
     if (event.keyCode === 49) {
         newEasyGame();
+        console.log('easy game')
     }
     else if (event.keyCode === 50) {
         newMediumGame();
+        console.log('medium game')
+
     }
     else if (event.keyCode === 51) {
         newHardGame();
+        console.log('hard game')
+
     }
     else if (event.keyCode >= 65 && event.keyCode <= 90 && !pressedLetters.includes(key)) {
         checkGuessedWord(key);
