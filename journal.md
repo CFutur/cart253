@@ -78,7 +78,7 @@ Mobile friendly, clearer to see which one you pressed (the "keys" could change c
 Cons and pros of the keyboard keys:
 NOT mobile friendly (duh), less childish, takes up less space, (I could make the letters appear underneath the hangman bar).
 
-The thought of the hangman came to seeing what a lot of people who just began coding did as their projects. My dad's was ping-pong, and I've seen snake, a simple calculator, etc. I then thought of hangman and went to see online if the idea had been done. (It had...) BUT I did not care since I honestly want to have my own little project that I can call my bigger beginner one. And by adding stuff to it, I could make it even a bit fancier than a simple hangman. 
+The thought of the hangman came to seeing what a lot of people who just began coding did as their projects. My dad's was pong, and I've seen snake, a simple calculator, etc. I then thought of hangman and went to see online if the idea had been done. (It had...) BUT I did not care since I honestly want to have my own little project that I can call my bigger beginner one. And by adding stuff to it, I could make it even a bit fancier than a simple hangman. 
 
 I drew some sketches as to what I think the layout could be and what every add ons could serve as a purpose. 
 
