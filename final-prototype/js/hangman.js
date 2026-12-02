@@ -7,6 +7,10 @@
  * Controls: 
  * A-Z on keyboard to guess letters for the game
  * 1,2,3 on Keyboard to change difficulties
+ * 
+ * Uses:
+ * p5.js
+ * https://p5js.org
  */
 
 "use strict";
