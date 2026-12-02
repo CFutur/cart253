@@ -115,7 +115,7 @@ Before the photo, I’ll include here some stuff I’d like to add now or later 
 
 Okay, now photo time!
 
-![hangmanSecondWeek](/final-prototype/assets/hangmanSecondWeek.png
+![hangmanSecondWeek](/final-prototype/assets/hangmanSecondWeek.png)
 
 ## 2026-12-01 Third week of the final prototype
 
@@ -130,7 +130,7 @@ Then for the gameplay, I found people intuitively continued playing the game, no
 Overall, very happy with my prototype. Seeing everyone else’s prototype also made me really happy and the feeling of it all was very great in general. Our class was very friendly and non-judgemental, so it made the experience so much better. 
 I’ll add an image of my prototype here so the result can correlate with what I’m discussing:
 
- ![hangmanThirdWeek](/final-prototype/assets/hangmanThirdWeek.png
+ ![hangmanThirdWeek](/final-prototype/assets/hangmanThirdWeek.png)
 
 -------------------------------------------------------------------------------
 Here's a little screen of the beginning of this website, which, like a pokemon, will evolve with work done on it:
