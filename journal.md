@@ -115,7 +115,22 @@ Before the photo, I’ll include here some stuff I’d like to add now or later 
 
 Okay, now photo time!
 
-![hangmanSecondWeek](/final-prototype/assets/hangmanSecondWeek.png)
+![hangmanSecondWeek](/final-prototype/assets/hangmanSecondWeek.png
+
+## 2026-12-01 Third week of the final prototype
+
+For this third week of prototyping, I am finally done. It honestly felt very nice to present to everyone and have a bunch of people want to try my hangman game. Even though it isn’t original, people still seemed interested and kept retrying if they failed to guess the correct word. It was very gratifying. As a person who compares myself a lot, I did feel as though my prototype was not as elaborate and cool as some other peoples, but I did work really hard for mine. And I am definitely very proud. 
+I tend to compare myself a lot, and I think this comparison can sometimes steal the joy of being done with my prototype and feeling happy, because I can sometimes feel like I’ve not done enough. But the truth is we all learn at different pace, and it is not because my code is smaller that the learning wasn’t as big as everyone else. I learned a lot and left my old code in because I thought id be important for me or anyone else to see what I started with and how I made it better and clearer and simpler. 
+
+Two things I think would be fun to add if I were to have the time and take it would definitely be a background loop of a very annoying sound like elevator music or something and then also have a very obnoxious noise every time the user guesses a wrong letter. And obviously, it gets a bit louder with every wrong letter to really emphasize how obnoxious I can make this game. 
+If I were to add it, I’d add a way to remove both the background music and sound effects individually. You could keep both, or only the background music or only the sound effects or remove both!
+Design and gameplay wise though, I am very satisfied with the end result. I think the design really came together and drawing the background was definitely the right choice. It added so much whimsy and nostalgia and made it so much more visually entertaining. 
+Then for the gameplay, I found people intuitively continued playing the game, no matter if they guessed the word or not. People got intrigued trying to guess, then people see the intrigue and get closer to try and help and try to help. It may not be a multiplayer, but I saw a lot of people asking help from someone else when trying to figure out what the word was. It made for a very interesting experience. People tended to go for the hard mode, and I think most underestimated how hard some of these words could be, and it was really funny to see. 
+
+Overall, very happy with my prototype. Seeing everyone else’s prototype also made me really happy and the feeling of it all was very great in general. Our class was very friendly and non-judgemental, so it made the experience so much better. 
+I’ll add an image of my prototype here so the result can correlate with what I’m discussing:
+
+ ![hangmanThirdWeek](/final-prototype/assets/hangmanThirdWeek.png
 
 -------------------------------------------------------------------------------
 Here's a little screen of the beginning of this website, which, like a pokemon, will evolve with work done on it:
