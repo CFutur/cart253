@@ -11,6 +11,13 @@ User must press A-Z to guess a letter in the hangman game and press 1,2,3 to acc
 
 I expect the user to choose their difficulty and try to guess the word. And then try again and again with different difficulties and get enrolled in the simplicity of the game. 
 
+Enjoy just trying to guess the words if you ever feel bored or if you just want to take a small break from your work. This game can be a fun and easy distraction for a couple of minutes, replacing mindless scrolling. 
+Enjoy :3
+
+Here are the two different screens if you win or lose:
+
+![Win demonstration](/final-prototype/assets/DemoWin.png.png)
+![Lose demonstration](/final-prototype/assets/DemoLost.png.png)
 ## Attribution
 
 > - This project uses [p5.js](https://p5js.org).
