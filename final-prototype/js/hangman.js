@@ -14,13 +14,16 @@
  */
 
 "use strict";
+//this gives a name to my handdrawn background, which is declared later
 let bg;
+//this is also a name for the google font I chose which are declared later on in my code 
 let myFont;
+
 let randomWord;
 let theWord;
 let allLimbs = 6;
 let noLimbs = allLimbs;
-// let pressedLetters = "______";
+//the empty array is to simply hold the letters pressed by the user, but it starts with nothing.
 let pressedLetters = [];
 
 let poles = [
@@ -62,15 +65,8 @@ let poles = [
     }
 ];
 
-function preload() {
-    // bg = loadImage('/assets/paperBackground.jpg');
-    // bg = loadImage('final-prototype/assets/paperBackground.jpg');
-    // bg = loadImage(c:\Users\clara\OneDrive\Documents\GitHub\cart253\final-prototype\assets\paperBackground.jpg);
-
-}
-
 /**
- * OH LOOK I DIDN'T DESCRIBE SETUP!!
+ * My setup is async for the load image and font. so it obviously holds the await load image and font. Then it also creates my canvas, sets the main font for the prototype and also when someone loads up the game, it will start with the medium difficulty. 
 */
 async function setup() {
     bg = await loadImage('assets/paperBackground.jpg');
@@ -79,14 +75,14 @@ async function setup() {
 
     createCanvas(900, 600);
     textFont('Berlin Sans Fb')
-    newEasyGame();
-    // newMediumGame();
-    newHardGame();
+    // newEasyGame();
+    newMediumGame();
+    // newHardGame();
 }
 
 
 /**
- * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
+ * this applies my background, writes out the title of the game, draws the easy, medium, hard instructions, draws the lines of the pole of my hangman, also draws out the empty space for the pressed letters and the underscore for a random word.it also draws the hangman limbs and also draws out the reaction if the game is over, win or lose.
 */
 function draw() {
     background(bg);
@@ -103,7 +99,7 @@ function draw() {
     text('Hangman game', 350, 170)
     pop();
     drawInstructions();
-
+    // drawOverEasy();
     for (let lines of poles) {
         drawHangmanPole(lines);
     }
@@ -124,6 +120,7 @@ function draw() {
     }
 
 };
+//simply draws out the easy medium and hard instructions in the top left corner. 
 function drawInstructions() {
     push()
     textSize(20)
@@ -140,19 +137,19 @@ function drawInstructions() {
 }
 
 function newEasyGame() {
+    //this is all easy random words.
     let words = ['balloon', 'banana', 'bear', 'boat', 'boots', 'brother', 'butter', 'carrot', 'cheese', 'coat', 'cookie', 'door', 'grass', 'horse', 'house', 'kite', 'easy', 'kitten', 'lion', 'moon', 'mouse', 'orange', 'potato', 'present', 'rabbit', 'rain', 'robot', 'sand', 'sheep', ' shirt', 'shoes', 'sister', 'snake', 'soap', 'star', 'story', 'sweets', 'teacher', 'tiger', 'train', 'tree', 'water']
 
     // choose a word on random and splice it up already
     randomWord = random(words).split('');
     //the word chosen is getting taken and depending on its length, theres _ getting drawn where the letters will appear
     theWord = Array(randomWord.length).fill('_');
-    console.log(theWord)
-
-
+    //
     noLimbs = allLimbs;
 
     pressedLetters = [];
 }
+//it does the same for medium and hard. same mechanic, just different difficulties and words. 
 function newMediumGame() {
     let words = ['donkey', 'hardware', 'xerox', 'transistor', 'computer', 'desktop', 'hangman', 'circuit', 'robot', 'memory', 'power',
         'submarine', 'chess', 'resistance', 'matrix', 'function', 'laser', 'mechanism',
@@ -173,9 +170,9 @@ function newMediumGame() {
     theWord = Array(randomWord.length).fill('_');
     console.log(theWord)
 
-
+    //this puts the limbs to nothing on the screen
     noLimbs = allLimbs;
-
+    //this is where the pressed letters are stored and appeared on the screen!
     pressedLetters = [];
 }
 function newHardGame() {
@@ -193,7 +190,7 @@ function newHardGame() {
 
     pressedLetters = [];
 }
-
+//this draws the line of the hangman pole! takes all the info in the array up top
 function drawHangmanPole(lines) {
     push();
     stroke(lines.colour);
@@ -201,44 +198,53 @@ function drawHangmanPole(lines) {
     line(lines.x1, lines.y1, lines.x2, lines.y2);
     pop();
 }
-
+//this function checks for the pressed letters of our keyboard.
 function checkGuessedWord(letter) {
+    //this pushes the letter pressed to the empty array
     pressedLetters.push(letter)
-
+    //let the correct guess be false.
     let correctGuess = false;
+    //then this for lop that checks for the random word length. 
     for (let i = 0; i < randomWord.length; i++) {
         if (randomWord[i] == letter) {
+            //makes the letter in the word if it is in the word, appear if it is also pressed
             theWord[i] = letter;
+            //makes corret guess true
             correctGuess = true;
         }
     }
+    //if it is NOT the correct guess, then remove a limb which doesnt make sense since we technically draw one more limb but i wrote my code in a way where this works... and didnt change it.
     if (!correctGuess) {
         noLimbs--;
     }
 }
-
 function keyPressed(event) {
+    //49 = key with the number 1
     if (event.keyCode === 49) {
         newEasyGame();
         console.log('easy game')
     }
+    //50 = 2
     else if (event.keyCode === 50) {
         newMediumGame();
         console.log('medium game')
 
     }
+    // 51 = 3
     else if (event.keyCode === 51) {
         newHardGame();
         console.log('hard game')
 
     }
+    // 65 = a and 90 = z, so this keeps the player from only being able to press a-z AND also doesnt allow the player to press the same letter twice. like obviously you can press it, but the game wont count it.
     else if (event.keyCode >= 65 && event.keyCode <= 90 && !pressedLetters.includes(key)) {
         checkGuessedWord(key);
     }
 }
 
-
+//this is the end game function and reads the winning message or losing message.
 function endGame() {
+    //if the word has -1 of the underscore aka has no underscore and theyre all filled with letters, then you win!
     if (theWord.indexOf('_') === -1) {
         push();
         fill("#981aff")
@@ -246,6 +252,7 @@ function endGame() {
         text("Yay! You won :)", 400, 300)
         pop();
     }
+    //if not, you lose.
     else {
         push();
         textSize(40)
@@ -254,14 +261,14 @@ function endGame() {
         pop();
     }
 }
-
+//this is where the hangman gets drawn limb by limb
 function drawHangman() {
     //this draws the head when one wrong
     if (noLimbs < allLimbs) {
         fill("#000000")
         ellipse(250, 280, 100)
     }
-    //this draws the torso
+    //this draws the torso if last number of wrong + 1 so two. so if two is smaller than 6, draw. and then same for the rest of them.
     if (noLimbs + 1 < allLimbs) {
         push();
         stroke("#000000")
